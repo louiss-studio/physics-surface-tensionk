@@ -1,0 +1,249 @@
+/* ============================================================================
+   CINEMATIC SCIENCE TRANSITIONS (550–780ms, GPU-composited)
+   Light background preserved: zero flash, zero blank frames.
+   Optimized for Intel UHD Graphics 630.
+   ============================================================================ */
+
+/* 1. Cinematic Zoom In (camera moves into the subject) */
+@keyframes tZoomInEnter {
+  from { opacity: 0; transform: scale(1.09) translate3d(0, 0, 0); }
+  to   { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+}
+@keyframes tZoomInLeave {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(0.93); }
+}
+.t-zoom-in-enter {
+  animation: tZoomInEnter 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 12;
+}
+.t-zoom-in-leave {
+  animation: tZoomInLeave 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 9;
+}
+
+/* 2. Cinematic Zoom Out (camera pulls back to reveal the bigger picture) */
+@keyframes tZoomOutEnter {
+  from { opacity: 0; transform: scale(0.90) translate3d(0, 0, 0); }
+  to   { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+}
+@keyframes tZoomOutLeave {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(1.08); }
+}
+.t-zoom-out-enter {
+  animation: tZoomOutEnter 0.74s cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 12;
+}
+.t-zoom-out-leave {
+  animation: tZoomOutLeave 0.74s cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 9;
+}
+
+/* 3. Smooth Push (horizontal & vertical) */
+@keyframes tPushLeftEnter {
+  from { transform: translate3d(100%, 0, 0); opacity: 0.96; }
+  to   { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+@keyframes tPushLeftLeave {
+  from { transform: translate3d(0, 0, 0); opacity: 1; }
+  to   { transform: translate3d(-24%, 0, 0); opacity: 0.45; }
+}
+.t-push-left-enter {
+  animation: tPushLeftEnter 0.64s cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 12;
+  box-shadow: -12px 0 32px rgba(15, 23, 42, 0.14);
+}
+.t-push-left-leave {
+  animation: tPushLeftLeave 0.64s cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 9;
+}
+
+@keyframes tPushRightEnter {
+  from { transform: translate3d(-100%, 0, 0); opacity: 0.96; }
+  to   { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+@keyframes tPushRightLeave {
+  from { transform: translate3d(0, 0, 0); opacity: 1; }
+  to   { transform: translate3d(24%, 0, 0); opacity: 0.45; }
+}
+.t-push-right-enter {
+  animation: tPushRightEnter 0.64s cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 12;
+  box-shadow: 12px 0 32px rgba(15, 23, 42, 0.14);
+}
+.t-push-right-leave {
+  animation: tPushRightLeave 0.64s cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 9;
+}
+
+@keyframes tPushUpEnter {
+  from { transform: translate3d(0, 100%, 0); opacity: 0.96; }
+  to   { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+@keyframes tPushUpLeave {
+  from { transform: translate3d(0, 0, 0); opacity: 1; }
+  to   { transform: translate3d(0, -18%, 0); opacity: 0.4; }
+}
+.t-push-up-enter {
+  animation: tPushUpEnter 0.66s cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 12;
+  box-shadow: 0 -10px 28px rgba(15, 23, 42, 0.12);
+}
+.t-push-up-leave {
+  animation: tPushUpLeave 0.66s cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 9;
+}
+
+/* 4. Blur-to-Focus (lightweight focus pull for documentary clarity) */
+@keyframes tCrossfadeEnter {
+  from { opacity: 0; transform: scale(1.03); filter: blur(6px); }
+  to   { opacity: 1; transform: scale(1); filter: blur(0px); }
+}
+@keyframes tCrossfadeLeave {
+  from { opacity: 1; filter: blur(0px); }
+  to   { opacity: 0; filter: blur(4px); }
+}
+.t-crossfade-enter {
+  animation: tCrossfadeEnter 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 12;
+}
+.t-crossfade-leave {
+  animation: tCrossfadeLeave 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 9;
+}
+
+/* 5. Mask Reveal (circular optical aperture opening) */
+@keyframes tMaskRevealEnter {
+  from {
+    opacity: 1;
+    clip-path: circle(0% at 50% 50%);
+    transform: scale(1.02);
+  }
+  to {
+    opacity: 1;
+    clip-path: circle(82% at 50% 50%);
+    transform: scale(1);
+  }
+}
+@keyframes tMaskRevealLeave {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0.65; transform: scale(0.97); }
+}
+.t-mask-reveal-enter {
+  animation: tMaskRevealEnter 0.76s cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 12;
+}
+.t-mask-reveal-leave {
+  animation: tMaskRevealLeave 0.76s cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 9;
+}
+
+/* 6. Directional Wipe (horizontal & angled curtain) */
+@keyframes tImageRevealEnter {
+  from {
+    opacity: 1;
+    clip-path: inset(0 100% 0 0);
+    transform: scale(1.025);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0% 0 0);
+    transform: scale(1);
+  }
+}
+@keyframes tImageRevealLeave {
+  from { opacity: 1; transform: translate3d(0, 0, 0); }
+  to   { opacity: 0.5; transform: translate3d(3%, 0, 0); }
+}
+.t-image-reveal-enter {
+  animation: tImageRevealEnter 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 12;
+}
+.t-image-reveal-leave {
+  animation: tImageRevealLeave 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 9;
+}
+
+@keyframes tSlideRevealEnter {
+  from {
+    opacity: 1;
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  }
+  to {
+    opacity: 1;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+@keyframes tSlideRevealLeave {
+  from { opacity: 1; transform: translate3d(0, 0, 0); }
+  to   { opacity: 0.5; transform: translate3d(-3%, 0, 0); }
+}
+.t-slide-reveal-enter {
+  animation: tSlideRevealEnter 0.70s cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 12;
+}
+.t-slide-reveal-leave {
+  animation: tSlideRevealLeave 0.70s cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 9;
+}
+
+/* 7. Parallax Transition (layers drift at different speeds) */
+@keyframes tParallaxEnter {
+  from { opacity: 0; transform: translate3d(8%, 0, 0) scale(1.03); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes tParallaxLeave {
+  from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  to   { opacity: 0; transform: translate3d(-12%, 0, 0) scale(0.97); }
+}
+@keyframes tParallaxPhoto {
+  from { transform: translate3d(42px, 0, 0) scale(1.06); }
+  to   { transform: translate3d(0, 0, 0) scale(1); }
+}
+.t-parallax-enter {
+  animation: tParallaxEnter 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 12;
+}
+.t-parallax-enter .photo-frame img,
+.t-parallax-enter .equipment-photos {
+  animation: tParallaxPhoto 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.t-parallax-leave {
+  animation: tParallaxLeave 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 9;
+}
+
+/* 8. Morph-like Transition (soft geometry + vertical settle) */
+@keyframes tMorphEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translate3d(0, 18px, 0);
+    border-radius: 18px;
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+    border-radius: 0px;
+  }
+}
+@keyframes tMorphLeave {
+  from {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+    border-radius: 0px;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.04) translate3d(0, -14px, 0);
+    border-radius: 14px;
+  }
+}
+.t-morph-enter {
+  animation: tMorphEnter 0.74s cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 12;
+}
+.t-morph-leave {
+  animation: tMorphLeave 0.74s cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 9;
+}

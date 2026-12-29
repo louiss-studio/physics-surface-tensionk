@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#16325c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Lực Căng Mặt Ngoài Của Nước — Vật lí 11</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/transitions.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="stage">
+      <!-- Subtle documentary grid & lightweight ambient floating soap bubbles -->
+      <div class="grid-overlay" aria-hidden="true"></div>
+      <div class="ambient-bubbles" id="ambient-bubbles" aria-hidden="true"></div>
+      <div class="slide-top-badge" id="slide-top-badge">SLIDE 01</div>
+
+      <main class="slides-viewport" id="slides-viewport">
+
+        <!-- ================================================================
+             SLIDE 1 – CINEMATIC OPENING (zoom-in)
+             ================================================================ -->
+        <section class="slide is-active" id="slide-1" data-transition="zoom-in">
+          <div class="slide-bg">
+            <img class="ken-burns" src="assets/images/cover/soap-bubble-cover.jpg" alt="Bong bóng xà phòng giao thoa ánh sáng" />
+          </div>
+          <div class="slide-scrim slide-scrim--hero"></div>
+          <div class="hero-ring" aria-hidden="true"></div>
+          <div class="hero-ring hero-ring--2" aria-hidden="true"></div>
+
+          <div class="slide-inner slide-inner--hero">
+            <div class="eyebrow reveal">Vật lí 11 · Chuyên đề thực nghiệm</div>
+            <h1 class="hero-title reveal">
+              LỰC CĂNG<br />
+              <span class="accent">MẶT NGOÀI</span><br />
+              CỦA NƯỚC
+            </h1>
+            <p class="hero-subtitle reveal">
+              Khám phá ảnh hưởng của nhiệt độ đến kích thước bong bóng xà phòng —
+              từ cơ sở phân tử đến phân tích số liệu thống kê thực nghiệm.
+            </p>
+            <div class="badge-row reveal">
+              <span class="meta-pill meta-pill--cyan">14 Slide tương tác</span>
+              <span class="meta-pill">Dữ liệu thực nghiệm HĐ4</span>
+              <span class="meta-pill">Nhấn → hoặc Space để bắt đầu</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 2 – INTRODUCTION (mask-reveal)
+             ================================================================ -->
+        <section class="slide" id="slide-2" data-transition="mask-reveal">
+          <div class="slide-bg">
+            <img src="assets/images/surface-tension/water-droplet-tension.jpg" alt="Giọt nước và hiện tượng sức căng mặt ngoài" />
+          </div>
+          <div class="slide-scrim slide-scrim--dark"></div>
+
+          <div class="slide-inner">
+            <div class="eyebrow reveal">01 · Mở đầu</div>
+            <h2 class="slide-title reveal">Lực căng mặt ngoài của <span class="accent">chất lỏng</span></h2>
+            <p class="slide-lead reveal">
+              Bề mặt thoáng của chất lỏng luôn có xu hướng co lại như một màng đàn hồi mỏng đang bị kéo căng.
+            </p>
+
+            <div class="split-2">
+              <div class="glass-panel reveal reveal-left">
+                <div class="panel-heading">Bản chất vật lí</div>
+                <ul class="point-list">
+                  <li>
+                    <span class="point-dot"></span>
+                    <span>Bên trong lòng chất lỏng, mỗi phân tử chịu lực hút tương tác cân bằng từ mọi phía xung quanh.</span>
+                  </li>
+                  <li>
+                    <span class="point-dot"></span>
+                    <span>Ở bề mặt thoáng, phía trên ít phân tử hơn nên tổng hợp lực hút hướng vào bên trong chất lỏng.</span>
+                  </li>
+                  <li>
+                    <span class="point-dot"></span>
+                    <span>Kết quả tạo ra <strong style="color:#f8fafc;">lực căng mặt ngoài</strong> nằm tiếp tuyến với bề mặt, làm giảm diện tích bề mặt thoáng đến mức nhỏ nhất có thể.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Scientific SVG Diagram: Molecular forces inside vs surface -->
+              <div class="diagram-box reveal reveal-right">
+                <svg viewBox="0 0 460 320" role="img" aria-label="Sơ đồ lực hút phân tử trong lòng chất lỏng và tại bề mặt thoáng">
+                  <defs>
+                    <linearGradient id="waterFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="rgba(34,211,238,0.22)" />
+                      <stop offset="100%" stop-color="rgba(14,116,144,0.45)" />
+                    </linearGradient>
+                    <marker id="arrCyan" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                      <path d="M0,0 L0,6 L7,3 z" fill="#67e8f9" />
+                    </marker>
+                    <marker id="arrWarm" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                      <path d="M0,0 L0,6 L7,3 z" fill="#fbbf24" />
+                    </marker>
+                  </defs>
+
+                  <rect x="24" y="102" width="412" height="190" rx="12" fill="url(#waterFill)" stroke="rgba(103,232,249,0.45)" stroke-width="1.5" />
+                  <line x1="24" y1="102" x2="436" y2="102" stroke="#67e8f9" stroke-width="3" />
+                  <text x="38" y="88" fill="#bae6fd" font-size="12" font-family="Be Vietnam Pro, sans-serif">Không khí (ít phân tử hơn)</text>
+                  <text x="38" y="274" fill="#bae6fd" font-size="12" font-family="Be Vietnam Pro, sans-serif">Lòng chất lỏng (nước)</text>
+
+                  <!-- Surface molecule -->
+                  <g class="mol-float">
+                    <circle cx="230" cy="102" r="14" fill="#0891b2" stroke="#e0f2fe" stroke-width="2" />
+                    <line x1="214" y1="102" x2="162" y2="102" stroke="#67e8f9" stroke-width="2.5" marker-end="url(#arrCyan)" />
+                    <line x1="246" y1="102" x2="298" y2="102" stroke="#67e8f9" stroke-width="2.5" marker-end="url(#arrCyan)" />
+                    <line x1="220" y1="114" x2="188" y2="152" stroke="#67e8f9" stroke-width="2.2" marker-end="url(#arrCyan)" />
+                    <line x1="240" y1="114" x2="272" y2="152" stroke="#67e8f9" stroke-width="2.2" marker-end="url(#arrCyan)" />
+                    <line x1="230" y1="118" x2="230" y2="176" stroke="#fbbf24" stroke-width="3.2" marker-end="url(#arrWarm)" />
+                    <text x="242" y="168" fill="#fde68a" font-size="11.5" font-weight="700" font-family="Be Vietnam Pro, sans-serif">Hợp lực hướng vào trong</text>
+                  </g>
+
+                  <!-- Bulk molecule -->
+                  <g class="mol-float-delay">
+                    <circle cx="135" cy="212" r="14" fill="#0284c7" stroke="#bae6fd" stroke-width="2" />
+                    <line x1="135" y1="196" x2="135" y2="160" stroke="#67e8f9" stroke-width="2" marker-end="url(#arrCyan)" />
+                    <line x1="135" y1="228" x2="135" y2="262" stroke="#67e8f9" stroke-width="2" marker-end="url(#arrCyan)" />
+                    <line x1="119" y1="212" x2="84" y2="212" stroke="#67e8f9" stroke-width="2" marker-end="url(#arrCyan)" />
+                    <line x1="151" y1="212" x2="186" y2="212" stroke="#67e8f9" stroke-width="2" marker-end="url(#arrCyan)" />
+                    <line x1="123" y1="200" x2="96" y2="175" stroke="#67e8f9" stroke-width="1.8" marker-end="url(#arrCyan)" />
+                    <line x1="147" y1="200" x2="174" y2="175" stroke="#67e8f9" stroke-width="1.8" marker-end="url(#arrCyan)" />
+                    <text x="196" y="216" fill="#e0f2fe" font-size="11.5" font-family="Be Vietnam Pro, sans-serif">Lực hút cân bằng</text>
+                  </g>
+                </svg>
+                <div class="diagram-caption">Minh họa tương tác phân tử tạo nên lực căng mặt ngoài ở mặt thoáng chất lỏng.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 3 – WHY PURE WATER IS HARD TO BLOW BUBBLES (image-reveal)
+             ================================================================ -->
+        <section class="slide" id="slide-3" data-transition="image-reveal">
+          <div class="slide-bg">
+            <img src="assets/images/surface-tension/water-droplet-tension.jpg" alt="Giọt nước chịu lực căng mặt ngoài cao" />
+          </div>
+          <div class="slide-scrim slide-scrim--split-right"></div>
+
+          <div class="slide-inner">
+            <div class="eyebrow reveal">02 · Vấn đề khởi động</div>
+            <h2 class="slide-title reveal">Vì sao <span class="accent">nước tinh khiết</span> khó thổi bong bóng?</h2>
+
+            <div class="split-2">
+              <div class="glass-panel glass-panel--cyan reveal reveal-left">
+                <div class="panel-heading">Lực căng mặt ngoài lớn</div>
+                <ul class="point-list">
+                  <li>
+                    <span class="point-dot"></span>
+                    <span>Nước tinh khiết có <strong style="color:#f8fafc;">lực căng mặt ngoài tương đối cao</strong> (khoảng 72,8 mN/m ở 20°C) do các phân tử nước hút nhau mạnh qua liên kết hiđrô.</span>
+                  </li>
+                  <li>
+                    <span class="point-dot"></span>
+                    <span>Khi ta thổi không khí vào nước, màng nước mỏng bị kéo căng nhưng lập tức có xu hướng co lại thành giọt cầu nhỏ.</span>
+                  </li>
+                  <li>
+                    <span class="point-dot"></span>
+                    <span>Vì vậy, nước tinh khiết <strong style="color:#f8fafc;">rất khó tạo màng bền</strong> và bong bóng vỡ gần như ngay lập tức.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="photo-frame reveal reveal-right" style="height: 360px;">
+                <img src="assets/images/surface-tension/water-droplet-tension.jpg" alt="Chụp thực tế giọt nước chịu lực căng mặt ngoài" loading="lazy" />
+                <div class="photo-caption">Giọt nước có xu hướng co tròn để giảm diện tích bề mặt — Ảnh: Wikimedia Commons (CC BY 4.0)</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 4 – THE ROLE OF SOAP (morph)
+             ================================================================ -->
+        <section class="slide" id="slide-4" data-transition="morph">
+          <div class="slide-bg">
+            <img class="ken-burns" src="assets/images/bubbles/soap-bubble-macro.jpg" alt="Cận cảnh bong bóng xà phòng" />
+          </div>
+          <div class="slide-scrim slide-scrim--dark"></div>
+
+          <div class="slide-inner">
+            <div class="eyebrow reveal">03 · Cơ chế xà phòng</div>
+            <h2 class="slide-title reveal">Vai trò của <span class="accent">xà phòng</span> đối với màng nước</h2>
+
+            <div class="split-2 split-2--wide-right">
+              <div class="photo-frame reveal reveal-left" style="height: 370px;">
+                <img src="assets/images/theory/soap-film.jpg" alt="Màng xà phòng mỏng với vân giao thoa ánh sáng" loading="lazy" />
+                <div class="photo-caption">Màng xà phòng ổn định và co giãn dễ dàng — Ảnh: Wikimedia Commons (CC BY 2.0)</div>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:16px;">
+                <div class="glass-panel glass-panel--cyan reveal reveal-right">
+                  <div class="panel-heading">Giảm lực căng mặt ngoài</div>
+                  <p class="body-text">
+                    Khi pha thêm xà phòng vào nước, các phân tử chất hoạt động bề mặt xen vào giữa các phân tử nước ở mặt thoáng, làm <strong style="color:#67e8f9;">giảm đáng kể lực căng mặt ngoài</strong> của dung dịch.
+                  </p>
+                </div>
+
+                <!-- Minimal SVG soap film sandwich diagram -->
+                <div class="diagram-box reveal reveal-scale" style="padding:14px 18px; height:auto;">
+                  <svg viewBox="0 0 500 138" role="img" aria-label="Cấu tạo màng xà phòng gồm lớp nước kẹp giữa hai lớp phân tử xà phòng">
+                    <rect x="20" y="34" width="460" height="70" rx="8" fill="rgba(34,211,238,0.16)" stroke="rgba(103,232,249,0.35)" />
+                    <text x="250" y="74" text-anchor="middle" fill="#e0f2fe" font-size="13" font-weight="600" font-family="Be Vietnam Pro, sans-serif">Lớp nước mỏng ở giữa (H₂O)</text>
+                    <!-- Top & bottom surfactant dots -->
+                    <g fill="#fbbf24">
+                      <circle cx="52" cy="34" r="5" /><circle cx="96" cy="34" r="5" /><circle cx="140" cy="34" r="5" />
+                      <circle cx="184" cy="34" r="5" /><circle cx="228" cy="34" r="5" /><circle cx="272" cy="34" r="5" />
+                      <circle cx="316" cy="34" r="5" /><circle cx="360" cy="34" r="5" /><circle cx="404" cy="34" r="5" /><circle cx="448" cy="34" r="5" />
+                      <circle cx="52" cy="104" r="5" /><circle cx="96" cy="104" r="5" /><circle cx="140" cy="104" r="5" />
+                      <circle cx="184" cy="104" r="5" /><circle cx="228" cy="104" r="5" /><circle cx="272" cy="104" r="5" />
+                      <circle cx="316" cy="104" r="5" /><circle cx="360" cy="104" r="5" /><circle cx="404" cy="104" r="5" /><circle cx="448" cy="104" r="5" />
+                    </g>
+                    <g stroke="#fde68a" stroke-width="2">
+                      <line x1="52" y1="29" x2="52" y2="16" /><line x1="96" y1="29" x2="96" y2="16" /><line x1="140" y1="29" x2="140" y2="16" />
+                      <line x1="184" y1="29" x2="184" y2="16" /><line x1="228" y1="29" x2="228" y2="16" /><line x1="272" y1="29" x2="272" y2="16" />
+                      <line x1="316" y1="29" x2="316" y2="16" /><line x1="360" y1="29" x2="360" y2="16" /><line x1="404" y1="29" x2="404" y2="16" /><line x1="448" y1="29" x2="448" y2="16" />
+                      <line x1="52" y1="109" x2="52" y2="122" /><line x1="96" y1="109" x2="96" y2="122" /><line x1="140" y1="109" x2="140" y2="122" />
+                      <line x1="184" y1="109" x2="184" y2="122" /><line x1="228" y1="109" x2="228" y2="122" /><line x1="272" y1="109" x2="272" y2="122" />
+                      <line x1="316" y1="109" x2="316" y2="122" /><line x1="360" y1="109" x2="360" y2="122" /><line x1="404" y1="109" x2="404" y2="122" /><line x1="448" y1="109" x2="448" y2="122" />
+                    </g>
+                    <text x="250" y="135" text-anchor="middle" fill="#fde68a" font-size="11" font-family="Be Vietnam Pro, sans-serif">Phân tử xà phòng bao quanh hai mặt màng nước</text>
+                  </svg>
+                </div>
+
+                <p class="body-text reveal">
+                  Nhờ đó, màng dung dịch trở nên <strong style="color:#f8fafc;">mềm dẻo hơn, dễ giãn nở</strong> và giữ được bong bóng lâu hơn trước khi vỡ.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 5 – MAIN SCIENTIFIC QUESTION (push-up)
+             ================================================================ -->
+        <section class="slide" id="slide-5" data-transition="push-up">
+          <div class="slide-bg">
+            <img src="assets/images/temperature/boiling-water-kettle.jpg" alt="Nước nóng trong bình trong suốt" />
+          </div>
+          <div class="slide-scrim slide-scrim--dark"></div>
+
+          <div class="slide-inner slide-inner--center">
+            <div class="eyebrow eyebrow--center reveal">04 · Câu hỏi khoa học</div>
+            <h2 class="slide-title reveal" style="max-width:920px; font-size:44px; margin-bottom:26px;">
+              <span class="accent">Nhiệt độ</span> ảnh hưởng như thế nào đến lực căng mặt ngoài của nước xà phòng?
+            </h2>
+            <p class="slide-lead reveal" style="text-align:center; margin-bottom:34px;">
+              Để kiểm chứng bằng thực nghiệm, ta so sánh đường kính bong bóng xà phòng ở hai điều kiện nhiệt độ khác nhau:
+            </p>
+
+            <div class="grid-2" style="width:100%; max-width:900px;">
+              <div class="glass-panel glass-panel--cyan reveal reveal-left" style="text-align:left;">
+                <div class="panel-heading">Nhóm thí nghiệm 1</div>
+                <div style="font-size:26px; font-weight:800; color:#67e8f9; margin-bottom:8px;">Nhiệt độ phòng</div>
+                <p class="body-text">Dung dịch xà phòng pha với nước ở nhiệt độ môi trường bình thường (~25°C).</p>
+              </div>
+
+              <div class="glass-panel glass-panel--warm reveal reveal-right" style="text-align:left;">
+                <div class="panel-heading panel-heading--warm">Nhóm thí nghiệm 2</div>
+                <div style="font-size:26px; font-weight:800; color:#fbbf24; margin-bottom:8px;">Nước nóng 70–80°C</div>
+                <p class="body-text">Dung dịch xà phòng pha với nước nóng ở khoảng 70–80°C, cùng quy trình đo.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 6 – EXPERIMENT OBJECTIVES (slide-reveal)
+             ================================================================ -->
+        <section class="slide" id="slide-6" data-transition="slide-reveal">
+          <div class="slide-bg">
+            <img src="assets/images/bubbles/soap-bubbles-interference.jpg" alt="Nhiều bong bóng xà phòng lơ lửng" />
+          </div>
+          <div class="slide-scrim slide-scrim--dark"></div>
+
+          <div class="slide-inner">
+            <div class="eyebrow reveal">05 · Mục tiêu thực hành</div>
+            <h2 class="slide-title reveal">Mục tiêu của <span class="accent">thí nghiệm</span></h2>
+            <p class="slide-lead reveal">Hoàn thành chuỗi 6 bước từ thực nghiệm vật lí đến xử lí số liệu thống kê ghép nhóm.</p>
+
+            <div class="grid-3" style="flex:1; align-content:center;">
+              <div class="glass-panel reveal">
+                <div class="equip-num" style="margin-bottom:12px;">01</div>
+                <h3 style="font-size:18px; margin-bottom:6px;">Thực hiện thí nghiệm</h3>
+                <p class="body-text" style="font-size:14px;">Pha dung dịch xà phòng và thổi bong bóng ở cả hai điều kiện nhiệt độ.</p>
+              </div>
+              <div class="glass-panel reveal">
+                <div class="equip-num" style="margin-bottom:12px;">02</div>
+                <h3 style="font-size:18px; margin-bottom:6px;">Thu thập số liệu đo</h3>
+                <p class="body-text" style="font-size:14px;">Ghi nhận chính xác đường kính mỗi bong bóng ngay khi vừa vỡ trên tấm nhựa.</p>
+              </div>
+              <div class="glass-panel reveal">
+                <div class="equip-num" style="margin-bottom:12px;">03</div>
+                <h3 style="font-size:18px; margin-bottom:6px;">Lập bảng ghép nhóm</h3>
+                <p class="body-text" style="font-size:14px;">Phân loại số liệu vào các khoảng lớp có độ rộng 2 cm từ 4 đến 20 cm.</p>
+              </div>
+              <div class="glass-panel reveal">
+                <div class="equip-num" style="margin-bottom:12px;">04</div>
+                <h3 style="font-size:18px; margin-bottom:6px;">Tính đại lượng thống kê</h3>
+                <p class="body-text" style="font-size:14px;">Xác định số trung bình (x̄), trung vị (Me) và mốt (Mo) cho từng nhóm.</p>
+              </div>
+              <div class="glass-panel reveal">
+                <div class="equip-num" style="margin-bottom:12px;">05</div>
+                <h3 style="font-size:18px; margin-bottom:6px;">So sánh hai nhóm</h3>
+                <p class="body-text" style="font-size:14px;">Trực quan hóa bằng biểu đồ cột để đối chiếu phân bố kích thước bong bóng.</p>
+              </div>
+              <div class="glass-panel glass-panel--cyan reveal">
+                <div class="equip-num" style="margin-bottom:12px;">06</div>
+                <h3 style="font-size:18px; margin-bottom:6px;">Rút ra kết luận</h3>
+                <p class="body-text" style="font-size:14px;">Liên hệ kết quả với bản chất lực căng mặt ngoài và lưu ý các yếu tố ảnh hưởng.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 7 – EXPERIMENTAL EQUIPMENT (parallax)
+             ================================================================ -->
+        <section class="slide" id="slide-7" data-transition="parallax">
+          <div class="slide-bg">
+            <img src="assets/images/equipment/laboratory-beaker.jpg" alt="Cốc thí nghiệm thủy tinh" />
+          </div>
+          <div class="slide-scrim slide-scrim--dark"></div>
+
+          <div class="slide-inner">
+            <div class="eyebrow reveal">06 · Chuẩn bị</div>
+            <h2 class="slide-title reveal">Dụng cụ <span class="accent">thí nghiệm</span></h2>
+
+            <div class="equipment-layout">
+              <div class="equipment-photos reveal reveal-left">
+                <div class="photo-frame">
+                  <img src="assets/images/equipment/laboratory-thermometer.jpg" alt="Nhiệt kế phòng thí nghiệm" loading="lazy" />
+                  <div class="photo-caption">Nhiệt kế đo nhiệt độ nước</div>
+                </div>
+                <div class="photo-frame">
+                  <img src="assets/images/equipment/water-in-beaker.jpg" alt="Cốc chứa nước" loading="lazy" />
+                  <div class="photo-caption">Cốc chứa nước thí nghiệm</div>
+                </div>
+                <div class="photo-frame">
+                  <img src="assets/images/temperature/boiling-water.jpg" alt="Nước nóng" loading="lazy" />
+                  <div class="photo-caption">Nước nóng 70–80°C</div>
+                </div>
+              </div>
+
+              <div class="equipment-checklist reveal reveal-right">
+                <div class="equip-item"><span class="equip-num">1</span>Nước (nhiệt độ phòng)</div>
+                <div class="equip-item"><span class="equip-num">2</span>Nước nóng (70–80°C)</div>
+                <div class="equip-item"><span class="equip-num">3</span>Xà phòng / nước rửa chén</div>
+                <div class="equip-item"><span class="equip-num">4</span>Nhiệt kế</div>
+                <div class="equip-item"><span class="equip-num">5</span>Cốc đựng dung dịch</div>
+                <div class="equip-item"><span class="equip-num">6</span>Thìa khuấy</div>
+                <div class="equip-item"><span class="equip-num">7</span>Ống hút nhựa</div>
+                <div class="equip-item"><span class="equip-num">8</span>Tấm nhựa trong suốt</div>
+                <div class="equip-item"><span class="equip-num">9</span>Giấy kẻ ô li (đo đường kính)</div>
+                <div class="equip-item"><span class="equip-num">10</span>Bút ghi chép số liệu</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 8 – EXPERIMENTAL PROCEDURE (push-left)
+             ================================================================ -->
+        <section class="slide" id="slide-8" data-transition="push-left">
+          <div class="slide-bg">
+            <img src="assets/images/experiment/soap-bubble-close.jpg" alt="Cận cảnh bong bóng xà phòng" />
+          </div>
+          <div class="slide-scrim slide-scrim--dark"></div>
+
+          <div class="slide-inner">
+            <div class="eyebrow reveal">07 · Quy trình thực hiện</div>
+            <h2 class="slide-title reveal">Tiến hành <span class="accent">thí nghiệm</span></h2>
+
+            <div class="procedure-grid">
+              <div class="steps-list reveal reveal-left">
+                <div class="panel-heading" style="margin-bottom:2px;">Nhóm 1 — Nước ở nhiệt độ phòng</div>
+                <div class="step-row"><span class="step-badge">1</span><span class="step-text">Pha dung dịch xà phòng với nước ở nhiệt độ phòng.</span></div>
+                <div class="step-row"><span class="step-badge">2</span><span class="step-text">Đặt giấy kẻ ô li ngay bên dưới tấm nhựa trong suốt.</span></div>
+                <div class="step-row"><span class="step-badge">3</span><span class="step-text">Nhỏ / đổ một ít nước xà phòng lên mặt tấm nhựa.</span></div>
+                <div class="step-row"><span class="step-badge">4</span><span class="step-text">Dùng ống hút thổi bong bóng đều tay cho đến khi vỡ.</span></div>
+                <div class="step-row"><span class="step-badge">5</span><span class="step-text">Đo đường kính vòng dấu bong bóng để lại trên lưới ô li.</span></div>
+                <div class="step-row"><span class="step-badge">6</span><span class="step-text">Ghi lại kết quả đo vào bảng thu thập số liệu.</span></div>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:16px; justify-content:space-between;">
+                <div class="glass-panel glass-panel--warm reveal reveal-right">
+                  <div class="panel-heading panel-heading--warm">Nhóm 2 — Nước nóng 70–80°C</div>
+                  <p class="body-text" style="margin-bottom:10px;">
+                    Lặp lại hoàn toàn tương tự <strong style="color:#fde68a;">6 bước trên</strong> nhưng thay bằng dung dịch xà phòng pha với nước nóng ở nhiệt độ <strong style="color:#fbbf24;">70–80°C</strong>.
+                  </p>
+                  <p class="body-text" style="font-size:13.5px; color:#cbd5e1;">
+                    ⚠ Lưu ý an toàn: Cẩn thận tránh bị bỏng khi thao tác với nước nóng và kiểm tra nhiệt độ bằng nhiệt kế trước khi thổi.
+                  </p>
+                </div>
+
+                <div class="photo-frame reveal reveal-scale" style="height:220px;">
+                  <img src="assets/images/experiment/soap-bubble-close.jpg" alt="Bong bóng xà phòng thực tế (ảnh minh họa)" loading="lazy" />
+                  <div class="photo-caption">Ảnh minh họa bong bóng xà phòng thực tế — Wikimedia Commons (CC BY-SA 3.0)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 9 – DATA COLLECTION (crossfade)
+             ================================================================ -->
+        <section class="slide" id="slide-9" data-transition="crossfade">
+          <div class="slide-bg">
+            <img src="assets/images/theory/lipid-islands-bubble.jpg" alt="Bề mặt bong bóng xà phòng phóng đại" />
+          </div>
+          <div class="slide-scrim slide-scrim--dark"></div>
+
+          <div class="slide-inner">
+            <div class="eyebrow reveal">08 · Tổ chức dữ liệu</div>
+            <h2 class="slide-title reveal">Thu thập &amp; <span class="accent">ghép nhóm</span> số liệu đường kính</h2>
+            <p class="slide-lead reveal">
+              Các kết quả đo đường kính bong bóng (đơn vị: cm) được chia thành <strong>8 khoảng lớp đều nhau</strong>, mỗi khoảng có độ rộng <code class="mono" style="color:#67e8f9;">h = 2 cm</code>.
+            </p>
+
+            <div class="intervals-strip reveal">
+              <div class="interval-chip">[4; 6)<span>cᵢ = 5 cm</span></div>
+              <div class="interval-chip">[6; 8)<span>cᵢ = 7 cm</span></div>
+              <div class="interval-chip">[8; 10)<span>cᵢ = 9 cm</span></div>
+              <div class="interval-chip">[10; 12)<span>cᵢ = 11 cm</span></div>
+              <div class="interval-chip">[12; 14)<span>cᵢ = 13 cm</span></div>
+              <div class="interval-chip">[14; 16)<span>cᵢ = 15 cm</span></div>
+              <div class="interval-chip">[16; 18)<span>cᵢ = 17 cm</span></div>
+              <div class="interval-chip">[18; 20)<span>cᵢ = 19 cm</span></div>
+            </div>
+
+            <div class="glass-panel glass-panel--cyan reveal" style="margin-top:6px;">
+              <div class="panel-heading">Cách chuyển từ vạch kiểm đếm sang tần số</div>
+              <div style="display:grid; grid-template-columns:1fr auto 1fr auto 1fr; gap:18px; align-items:center;">
+                <div>
+                  <div style="font-size:13px; color:#94a3b8; margin-bottom:4px;">Bước 1 · Ghi đo thực tế</div>
+                  <div style="font-size:15.5px; color:#f8fafc;">Đọc đường kính từng bong bóng trên giấy ô li (ví dụ: 9,4 cm → thuộc nhóm [8;10)).</div>
+                </div>
+                <div style="font-size:24px; color:#22d3ee;">→</div>
+                <div>
+                  <div style="font-size:13px; color:#94a3b8; margin-bottom:4px;">Bước 2 · Vạch kiểm đếm</div>
+                  <div class="mono" style="font-size:17px; color:#fde68a;">||||  |||   →  8 lần</div>
+                </div>
+                <div style="font-size:24px; color:#22d3ee;">→</div>
+                <div>
+                  <div style="font-size:13px; color:#94a3b8; margin-bottom:4px;">Bước 3 · Tần số (fᵢ)</div>
+                  <div style="font-size:15.5px; color:#67e8f9; font-weight:700;">Tổng số vạch của mỗi nhóm chính là tần số fᵢ trong bảng thống kê.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 10 – GROUPED FREQUENCY TABLE (slide-reveal)
+             ================================================================ -->
+        <section class="slide" id="slide-10" data-transition="slide-reveal">
+          <div class="slide-bg">
+            <img src="assets/images/cover/soap-bubble-cover.jpg" alt="Nền bong bóng xà phòng" />
+          </div>
+          <div class="slide-scrim slide-scrim--dark"></div>
+
+          <div class="slide-inner">
+            <div class="eyebrow reveal">09 · Dữ liệu thực nghiệm HĐ4</div>
+            <h2 class="slide-title reveal">Bảng tần số <span class="accent">ghép nhóm</span></h2>
+            <p class="slide-lead reveal">Số liệu thực tế từ hoạt động HĐ4 (đơn vị đường kính: cm).</p>
+
+            <div class="data-table-wrap reveal">
+              <table class="freq-table">
+                <thead>
+                  <tr>
+                    <th class="row-label">Nhóm đường kính (cm)</th>
+                    <th>[4;6)</th>
+                    <th>[6;8)</th>
+                    <th>[8;10)</th>
+                    <th>[10;12)</th>
+                    <th>[12;14)</th>
+                    <th>[14;16)</th>
+                    <th>[16;18)</th>
+                    <th>[18;20)</th>
+                    <th>Tổng (n)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="mid-row">
+                    <td class="row-label" style="color:#cbd5e1;">Giá trị đại diện (xᵢ)</td>
+                    <td>5</td><td>7</td><td>9</td><td>11</td><td>13</td><td>15</td><td>17</td><td>19</td>
+                    <td>—</td>
+                  </tr>
+                  <tr>
+                    <td class="row-label g1-label">Nhóm 1 (Nhiệt độ phòng)</td>
+                    <td class="val-cell">1</td>
+                    <td class="val-cell">1</td>
+                    <td class="val-cell val-peak-g1">8</td>
+                    <td class="val-cell">7</td>
+                    <td class="val-cell">4</td>
+                    <td class="val-cell">4</td>
+                    <td class="val-cell">1</td>
+                    <td class="val-cell">0</td>
+                    <td class="total-cell g1-label">26</td>
+                  </tr>
+                  <tr>
+                    <td class="row-label g2-label">Nhóm 2 (Nước nóng 70–80°C)</td>
+                    <td class="val-cell">0</td>
+                    <td class="val-cell">0</td>
+                    <td class="val-cell">1</td>
+                    <td class="val-cell">2</td>
+                    <td class="val-cell">1</td>
+                    <td class="val-cell val-peak-g2">7</td>
+                    <td class="val-cell val-peak-g2">7</td>
+                    <td class="val-cell">2</td>
+                    <td class="total-cell g2-label">20</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="grid-2 reveal" style="margin-top:20px;">
+              <div class="glass-panel glass-panel--cyan glass-panel--compact">
+                <div class="panel-heading">Nhận xét nhanh Nhóm 1 (n = 26)</div>
+                <p class="body-text" style="font-size:14px;">Đa số bong bóng tập trung quanh khoảng <strong style="color:#67e8f9;">[8;10) và [10;12)</strong> (15/26 lần đo).</p>
+              </div>
+              <div class="glass-panel glass-panel--warm glass-panel--compact">
+                <div class="panel-heading panel-heading--warm">Nhận xét nhanh Nhóm 2 (n = 20)</div>
+                <p class="body-text" style="font-size:14px;">Phân bố dịch hẳn về phía kích thước lớn <strong style="color:#fde68a;">[14;16) và [16;18)</strong> (14/20 lần đo).</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 11 – STATISTICAL ANALYSIS (morph)
+             Interactive tabs so calculations stay clean & uncluttered!
+             ================================================================ -->
+        <section class="slide" id="slide-11" data-transition="morph">
+          <div class="slide-bg">
+            <img src="assets/images/bubbles/soap-bubble-macro.jpg" alt="Nền bong bóng xà phòng" />
+          </div>
+          <div class="slide-scrim slide-scrim--dark"></div>
+
+          <div class="slide-inner">
+            <div class="eyebrow reveal">10 · Xử lí số liệu</div>
+            <h2 class="slide-title reveal">Phân tích <span class="accent">thống kê</span> ghép nhóm</h2>
+
+            <div class="stat-tabs reveal" role="tablist" aria-label="Chọn đại lượng thống kê">
+              <button type="button" class="stat-tab is-active" data-stat="mean">A. Số trung bình (x̄)</button>
+              <button type="button" class="stat-tab" data-stat="median">B. Trung vị (Me)</button>
+              <button type="button" class="stat-tab" data-stat="mode">C. Mốt (Mo)</button>
+            </div>
+
+            <!-- Panel A: MEAN -->
+            <div class="stat-panel is-active" data-panel="mean">
+              <div class="glass-panel glass-panel--cyan">
+                <div class="formula-banner">x̄ = (Σ fᵢ · xᵢ) / n</div>
+                <div class="panel-heading">Nhóm 1 — Nhiệt độ phòng (n = 26)</div>
+                <div class="big-result big-result--cyan" data-count-to="11.15" data-decimals="2" data-suffix=" cm">11.15 cm</div>
+                <div class="calc-steps">
+                  Σ fᵢ·xᵢ = 1·5 + 1·7 + 8·9 + 7·11 + 4·13 + 4·15 + 1·17 + 0·19<br />
+                  Σ fᵢ·xᵢ = 290<br />
+                  x̄₁ = 290 / 26 ≈ <strong style="color:#67e8f9;">11,15 cm</strong>
+                </div>
+              </div>
+
+              <div class="glass-panel glass-panel--warm">
+                <div class="formula-banner" style="border-color:rgba(251,191,36,0.38); color:#fde68a; background:rgba(251,191,36,0.08);">x̄ = (Σ fᵢ · xᵢ) / n</div>
+                <div class="panel-heading panel-heading--warm">Nhóm 2 — Nước nóng 70–80°C (n = 20)</div>
+                <div class="big-result big-result--warm" data-count-to="15.30" data-decimals="2" data-suffix=" cm">15.30 cm</div>
+                <div class="calc-steps">
+                  Σ fᵢ·xᵢ = 0·5 + 0·7 + 1·9 + 2·11 + 1·13 + 7·15 + 7·17 + 2·19<br />
+                  Σ fᵢ·xᵢ = 306<br />
+                  x̄₂ = 306 / 20 = <strong style="color:#fde68a;">15,30 cm</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel B: MEDIAN -->
+            <div class="stat-panel" data-panel="median">
+              <div class="glass-panel glass-panel--cyan">
+                <div class="formula-banner">Me = L + [(n/2 − F) / f] · h</div>
+                <div class="panel-heading">Nhóm 1 — Nhóm trung vị [10; 12)</div>
+                <div class="big-result big-result--cyan" data-count-to="10.86" data-decimals="2" data-suffix=" cm">10.86 cm</div>
+                <div class="calc-steps">
+                  n/2 = 26/2 = 13 · Tần số tích lũy trước đó F = 10<br />
+                  L = 10 · f = 7 · h = 2<br />
+                  Me₁ = 10 + [(13 − 10) / 7] · 2 ≈ <strong style="color:#67e8f9;">10,86 cm</strong>
+                </div>
+              </div>
+
+              <div class="glass-panel glass-panel--warm">
+                <div class="formula-banner" style="border-color:rgba(251,191,36,0.38); color:#fde68a; background:rgba(251,191,36,0.08);">Me = L + [(n/2 − F) / f] · h</div>
+                <div class="panel-heading panel-heading--warm">Nhóm 2 — Nhóm trung vị [14; 16)</div>
+                <div class="big-result big-result--warm" data-count-to="15.71" data-decimals="2" data-suffix=" cm">15.71 cm</div>
+                <div class="calc-steps">
+                  n/2 = 20/2 = 10 · Tần số tích lũy trước đó F = 4<br />
+                  L = 14 · f = 7 · h = 2<br />
+                  Me₂ = 14 + [(10 − 4) / 7] · 2 ≈ <strong style="color:#fde68a;">15,71 cm</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel C: MODE -->
+            <div class="stat-panel" data-panel="mode">
+              <div class="glass-panel glass-panel--cyan">
+                <div class="formula-banner">Mo = L + [d₁ / (d₁ + d₂)] · h</div>
+                <div class="panel-heading">Nhóm 1 — Nhóm mốt [8; 10)</div>
+                <div class="big-result big-result--cyan" data-count-to="9.75" data-decimals="2" data-suffix=" cm">9.75 cm</div>
+                <div class="calc-steps">
+                  f_max = 8 tại nhóm [8;10)<br />
+                  d₁ = 8 − 1 = 7 · d₂ = 8 − 7 = 1 · h = 2<br />
+                  Mo₁ = 8 + [7 / (7 + 1)] · 2 = <strong style="color:#67e8f9;">9,75 cm</strong>
+                </div>
+              </div>
+
+              <div class="glass-panel glass-panel--warm">
+                <div class="formula-banner" style="border-color:rgba(251,191,36,0.38); color:#fde68a; background:rgba(251,191,36,0.08);">Trường hợp đặc biệt: 2 nhóm kề nhau</div>
+                <div class="panel-heading panel-heading--warm">Nhóm 2 — [14; 16) và [16; 18)</div>
+                <div class="big-result big-result--warm" data-count-to="16" data-decimals="0" data-prefix="≈ " data-suffix=" cm">≈ 16 cm</div>
+                <div class="calc-steps">
+                  Cả hai nhóm kề nhau đều có tần số lớn nhất f = 7.<br />
+                  Do đó, điểm ranh giới / tâm vùng cực đại là <strong style="color:#fde68a;">16 cm</strong>.<br />
+                  Giá trị mốt ước lượng: Mo₂ ≈ <strong style="color:#fde68a;">16 cm</strong>.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 12 – COMPARISON & CONCLUSION (zoom-in)
+             ================================================================ -->
+        <section class="slide" id="slide-12" data-transition="zoom-in">
+          <div class="slide-bg">
+            <img src="assets/images/cover/soap-bubble-cover.jpg" alt="Nền bong bóng xà phòng" />
+          </div>
+          <div class="slide-scrim slide-scrim--dark"></div>
+
+          <div class="slide-inner">
+            <div class="eyebrow reveal">11 · So sánh &amp; Kết luận khoa học</div>
+            <h2 class="slide-title reveal">So sánh <span class="accent">Nhóm 1</span> và <span class="warm">Nhóm 2</span></h2>
+
+            <div class="charts-grid">
+              <div class="chart-card reveal reveal-left">
+                <div class="chart-header">
+                  <div class="panel-heading" style="margin:0;">Biểu đồ tần số đường kính bong bóng</div>
+                  <div class="chart-legend">
+                    <span class="legend-item"><span class="legend-swatch legend-swatch--g1"></span>Nhóm 1 (n=26)</span>
+                    <span class="legend-item"><span class="legend-swatch legend-swatch--g2"></span>Nhóm 2 (n=20)</span>
+                  </div>
+                </div>
+                <div class="chart-body" id="freq-bar-chart"></div>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:14px; min-height:0;">
+                <div class="chart-card reveal reveal-right" style="padding:14px 18px;">
+                  <div class="panel-heading" style="margin-bottom:8px;">Đối chiếu 3 đại lượng đặc trưng</div>
+                  <div class="metric-compare-list">
+                    <div class="metric-bar-row">
+                      <div class="metric-bar-head"><span>Trung bình — Nhóm 1</span><strong class="mono" style="color:#67e8f9;" data-count-to="11.15" data-decimals="2" data-suffix=" cm">11.15 cm</strong></div>
+                      <div class="metric-bar-track"><div class="metric-bar-fill metric-bar-fill--g1" data-width="62%"></div></div>
+                    </div>
+                    <div class="metric-bar-row">
+                      <div class="metric-bar-head"><span>Trung bình — Nhóm 2</span><strong class="mono" style="color:#fde68a;" data-count-to="15.30" data-decimals="2" data-suffix=" cm">15.30 cm</strong></div>
+                      <div class="metric-bar-track"><div class="metric-bar-fill metric-bar-fill--g2" data-width="85%"></div></div>
+                    </div>
+                    <div class="metric-bar-row">
+                      <div class="metric-bar-head"><span>Trung vị — Nhóm 1 / Nhóm 2</span><strong class="mono" style="color:#e2e8f0;">10.86 / 15.71 cm</strong></div>
+                      <div class="metric-bar-track"><div class="metric-bar-fill metric-bar-fill--g2" data-width="87%"></div></div>
+                    </div>
+                    <div class="metric-bar-row">
+                      <div class="metric-bar-head"><span>Mốt — Nhóm 1 / Nhóm 2</span><strong class="mono" style="color:#e2e8f0;">9.75 / ≈ 16 cm</strong></div>
+                      <div class="metric-bar-track"><div class="metric-bar-fill metric-bar-fill--g2" data-width="89%"></div></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="glass-panel glass-panel--cyan reveal" style="padding:14px 18px; flex:1;">
+                  <div class="panel-heading" style="margin-bottom:6px;">Kết luận khoa học</div>
+                  <p class="body-text" style="font-size:13px; line-height:1.5; margin-bottom:6px;">
+                    Trong thí nghiệm này, <strong style="color:#fde68a;">nhóm nước nóng (70–80°C)</strong> cho bong bóng có đường kính lớn hơn rõ rệt. Nhiệt độ tăng thường làm <strong style="color:#67e8f9;">giảm lực căng mặt ngoài của nước</strong>, giúp màng xà phòng dễ biến dạng và giãn nở hơn.
+                  </p>
+                  <p class="body-text" style="font-size:12.2px; color:#94a3b8; line-height:1.45;">
+                    Tuy nhiên, kích thước bong bóng còn chịu ảnh hưởng bởi lực thổi, nồng độ xà phòng, đường kính ống hút, thao tác và môi trường. Vì vậy kết quả gợi ý mối liên hệ chứ chưa chứng minh nhiệt độ là yếu tố duy nhất.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 13 – REAL-LIFE APPLICATION (image-reveal)
+             ================================================================ -->
+        <section class="slide" id="slide-13" data-transition="image-reveal">
+          <div class="slide-bg">
+            <img src="assets/images/applications/washing-machine.jpg" alt="Máy giặt quần áo" />
+          </div>
+          <div class="slide-scrim slide-scrim--split-right"></div>
+
+          <div class="slide-inner">
+            <div class="eyebrow reveal">12 · Ứng dụng thực tiễn</div>
+            <h2 class="slide-title reveal" style="max-width:780px;">
+              Tại sao giặt quần áo bằng <span class="warm">nước ấm</span> dễ sạch hơn?
+            </h2>
+
+            <div class="split-2">
+              <div class="glass-panel reveal reveal-left">
+                <div class="panel-heading panel-heading--warm">Giải thích khoa học</div>
+                <ul class="point-list">
+                  <li>
+                    <span class="point-dot point-dot--warm"></span>
+                    <span>Nước ấm giúp <strong style="color:#f8fafc;">giảm lực căng mặt ngoài</strong>, cải thiện khả năng thấm ướt để nước và bột giặt len sâu vào từng sợi vải.</span>
+                  </li>
+                  <li>
+                    <span class="point-dot point-dot--warm"></span>
+                    <span>Hỗ trợ một số loại chất giặt tẩy phát huy hiệu quả tốt hơn trong việc đánh bật vết bẩn.</span>
+                  </li>
+                  <li>
+                    <span class="point-dot point-dot--warm"></span>
+                    <span>Giúp làm mềm và hòa tan một số vết bẩn dầu mỡ nhanh chóng hơn nước lạnh.</span>
+                  </li>
+                  <li>
+                    <span class="point-dot"></span>
+                    <span><strong style="color:#bae6fd;">Lưu ý:</strong> Cần chọn nhiệt độ nước phù hợp với từng chất liệu vải và hướng dẫn của loại bột giặt/nước giặt.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="photo-frame reveal reveal-right" style="height:360px;">
+                <img src="assets/images/applications/washing-machine.jpg" alt="Giặt quần áo trong máy giặt" loading="lazy" />
+                <div class="photo-caption">Ứng dụng lực căng mặt ngoài trong giặt giũ — Wikimedia Commons (CC BY 2.0)</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 14 – FINAL SUMMARY (zoom-out)
+             ================================================================ -->
+        <section class="slide" id="slide-14" data-transition="zoom-out">
+          <div class="slide-bg">
+            <img class="ken-burns" src="assets/images/bubbles/soap-bubbles-interference.jpg" alt="Bong bóng xà phòng giao thoa ánh sáng" />
+          </div>
+          <div class="slide-scrim slide-scrim--bottom"></div>
+
+          <div class="slide-inner slide-inner--center">
+            <div class="eyebrow eyebrow--center reveal">13 · Tổng kết</div>
+            <h2 class="slide-title reveal" style="font-size:44px; margin-bottom:20px;">Ghi nhớ <span class="accent">cốt lõi</span></h2>
+
+            <div class="glass-panel reveal" style="max-width:860px; width:100%; text-align:left; margin-bottom:28px;">
+              <ul class="point-list" style="gap:10px;">
+                <li><span class="point-dot"></span><span>Lực căng mặt ngoài tồn tại trên bề mặt thoáng của mọi chất lỏng do tương tác phân tử.</span></li>
+                <li><span class="point-dot"></span><span>Xà phòng làm giảm lực căng mặt ngoài của nước, giúp tạo và mở rộng bong bóng dễ dàng.</span></li>
+                <li><span class="point-dot"></span><span>Nhiệt độ ảnh hưởng đến lực căng mặt ngoài: nhiệt độ cao hơn thường làm giảm lực căng mặt ngoài của nước.</span></li>
+                <li><span class="point-dot point-dot--warm"></span><span>Thực nghiệm HĐ4 cho thấy nhóm nước nóng (70–80°C) tạo bong bóng lớn hơn rõ rệt so với nhóm nhiệt độ phòng (x̄: 15,30 cm so với 11,15 cm).</span></li>
+              </ul>
+            </div>
+
+            <div class="reveal" style="font-size:26px; font-weight:800; letter-spacing:0.04em; color:#16325c;">
+              CẢM ƠN THẦY CÔ VÀ CÁC BẠN ĐÃ LẮNG NGHE!
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- BOTTOM HUD -->
+      <footer class="hud" aria-label="Điều khiển trình chiếu">
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+        <div class="hud-group">
+          <button type="button" class="hud-btn" id="btn-prev" title="Slide trước (←)">← Trước</button>
+          <span class="hud-counter" id="slide-counter">01 / 14</span>
+          <button type="button" class="hud-btn" id="btn-next" title="Slide tiếp (→ hoặc Space)">Tiếp →</button>
+        </div>
+
+        <div class="hud-title" id="hud-slide-title">Lực căng mặt ngoài của nước</div>
+
+        <div class="hud-group">
+          <button type="button" class="hud-btn" id="btn-step" title="Chế độ hiện từng ý (S)">Từng bước: TẮT</button>
+          <button type="button" class="hud-btn" id="btn-anim" title="Tạm dừng / tiếp tục chuyển động (P)">⏸ Chuyển động</button>
+          <button type="button" class="hud-btn" id="btn-overview" title="Tổng quan slide (O)">Tổng quan</button>
+          <button type="button" class="hud-btn" id="btn-fullscreen" title="Toàn màn hình (F)">⛶ Toàn màn hình</button>
+        </div>
+      </footer>
+
+      <!-- OVERVIEW MODAL -->
+      <div class="overview-modal" id="overview-modal" role="dialog" aria-modal="true" aria-label="Tổng quan các slide">
+        <div class="overview-header">
+          <div>
+            <div class="eyebrow" style="margin-bottom:4px;">Điều hướng nhanh</div>
+            <h2 class="slide-title" style="font-size:28px; margin:0;">Tổng quan 14 slide</h2>
+          </div>
+          <button type="button" class="hud-btn" id="btn-close-overview">✕ Đóng (Esc)</button>
+        </div>
+        <div class="overview-grid" id="overview-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/slides.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
